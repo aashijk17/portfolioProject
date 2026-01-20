@@ -1,0 +1,239 @@
+/* =========================================
+   1. VARIABLES & THEME
+   ========================================= */
+:root {
+    --bg-color: #ffeaa7; /* Pastel Yellow */
+    --bg-dots: #fdcb6e; 
+    --primary: #fab1a0; /* Melon Pink */
+    --secondary: #a29bfe; /* Lavender */
+    --accent: #00b894; /* Mint */
+    --text: #2d3436;   /* Dark Grey */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'VT323', monospace;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(var(--bg-dots) 20%, transparent 20%);
+    background-size: 20px 20px;
+    color: var(--text);
+    font-size: 1.3rem;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   2. FLOATING CONFETTI ANIMATION
+   ========================================= */
+.background-floaters {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.floater {
+    position: absolute;
+    animation: floatAround 15s infinite linear;
+}
+
+/* Pixel Sparkle Shape (Cross) */
+.pixel-sparkle {
+    width: 4px; height: 4px;
+    display: inline-block;
+    opacity: 0.6;
+    box-shadow: 4px 0 0 currentColor, -4px 0 0 currentColor, 0 4px 0 currentColor, 0 -4px 0 currentColor;
+    transform: scale(2);
+}
+
+/* Confetti Colors */
+.s-pink { color: #ff7675; }
+.s-blue { color: #74b9ff; }
+.s-green { color: #55efc4; }
+.s-purple { color: #a29bfe; }
+.s-yellow { color: #fdcb6e; }
+
+@keyframes floatAround {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(100px, 150px) rotate(180deg); }
+    100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+/* =========================================
+   3. NAVIGATION
+   ========================================= */
+nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.95);
+    border: 4px solid var(--text);
+    border-radius: 20px;
+    padding: 0.5rem 2rem;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.1);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--secondary); text-shadow: 2px 2px 0 #000; }
+
+.nav-toggle { display: none; font-size: 2rem; cursor: pointer; }
+
+@media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: white; border: 4px solid black; padding: 1rem; text-align: center; }
+    .nav-links.active { display: flex; }
+    .nav-toggle { display: block; }
+}
+
+/* =========================================
+   4. SECTIONS & CARDS
+   ========================================= */
+section {
+    min-height: 100vh; padding: 120px 20px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+
+h1 {
+    font-size: 4rem; color: var(--secondary);
+    text-shadow: 4px 4px 0 var(--text); margin-bottom: 2rem;
+    background: white; padding: 0 1rem; border: 4px solid var(--text);
+    display: inline-block; transform: rotate(-2deg);
+}
+
+/* Project Grid */
+.card-grid {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; max-width: 1200px;
+}
+.project-card {
+    background: white;
+    border: 4px solid var(--text);
+    width: 300px;
+    padding: 20px;
+    box-shadow: 6px 6px 0 var(--text);
+    transition: all 0.2s;
+    text-align: left;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+}
+.project-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 10px 10px 0 var(--primary);
+}
+/* Placeholder Card Style */
+.project-card.placeholder {
+    border-style: dashed;
+    background: rgba(255,255,255,0.5);
+    align-items: center;
+    justify-content: center;
+    color: #888;
+}
+
+.tag-container { margin-top: 15px; }
+.tag { 
+    background: var(--bg-color);
+    padding: 2px 8px; font-weight: bold; border: 2px solid var(--text); font-size: 0.9rem;
+    display: inline-block; margin-right: 5px; margin-bottom: 5px;
+}
+
+/* =========================================
+   5. HOBBIES (UPDATED)
+   ========================================= */
+.horizontal-scroll {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.hobby-card {
+    background: white;
+    border: 4px solid var(--text);
+    padding: 15px 15px 25px 15px; /* Polaroid padding */
+    width: 280px;
+    text-align: center;
+    box-shadow: 6px 6px 0 var(--secondary); /* Normal shadow */
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy transition */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* --- THE HOVER EFFECT YOU REQUESTED --- */
+.hobby-card:hover {
+    transform: translateY(-10px) scale(1.02); /* Pop up */
+    box-shadow: 12px 12px 0 var(--primary);   /* Shadow gets deeper and pink */
+    border-color: var(--primary);             /* Border turns pink */
+    z-index: 10;
+}
+
+.hobby-frame {
+    width: 100%;
+    height: 220px;
+    background: #eee;
+    border: 2px solid var(--text);
+    margin-bottom: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* This makes sure your photos fit nicely inside the box */
+.hobby-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Crops image to fill the box without stretching */
+}
+
+.hobby-info h3 {
+    margin-bottom: 5px;
+    color: var(--text);
+    font-size: 1.8rem;
+}
+
+.hobby-desc {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.4;
+}
+
+
+/* Contact Section */
+.contact-info {
+    margin-bottom: 2rem;
+    background: white;
+    border: 4px solid var(--text);
+    padding: 1rem;
+    box-shadow: 4px 4px 0 var(--accent);
+}
+.contact-info p { margin: 5px 0; font-size: 1.2rem; }
+
+.contact-box {
+    background: white;
+    padding: 2rem;
+    border: 4px solid var(--text);
+    box-shadow: 8px 8px 0 var(--text);
+    max-width: 500px;
+    width: 100%;
+}
+input, textarea { width: 100%; margin-bottom: 1rem; padding: 10px; border: 2px solid var(--text); font-family: inherit; font-size: 1.2rem; background: #f9f9f9; }
+button { background: var(--accent); color: white; border: 2px solid var(--text); padding: 10px 20px; font-family: inherit; font-size: 1.5rem; box-shadow: 4px 4px 0 var(--text); cursor: pointer; }
+button:hover { margin-top: -2px; margin-left: -2px; box-shadow: 6px 6px 0 var(--text); }

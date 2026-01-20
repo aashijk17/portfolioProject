@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Creative Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --bg-color: #ffeaa7;
+    --bg-dots: #fdcb6e; 
+    --primary: #fab1a0;
+    --secondary: #a29bfe;
+    --accent: #00b894;
+    --text: #2d3436;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'VT323', monospace;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(var(--bg-dots) 20%, transparent 20%);
+    background-size: 20px 20px;
+    color: var(--text);
+    font-size: 1.3rem;
+    overflow-x: hidden;
+}
+
+.background-floaters {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floater {
+    position: absolute;
+    animation: floatAround 15s infinite linear;
+}
+
+.pixel-sparkle {
+    width: 4px; height: 4px;
+    display: inline-block;
+    opacity: 0.6;
+    box-shadow: 4px 0 0 currentColor, -4px 0 0 currentColor, 0 4px 0 currentColor, 0 -4px 0 currentColor;
+    transform: scale(2);
+}
+
+.s-pink { color: #ff7675; }
+.s-blue { color: #74b9ff; }
+.s-green { color: #55efc4; }
+.s-purple { color: #a29bfe; }
+.s-yellow { color: #fdcb6e; }
+
+@keyframes floatAround {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(100px, 150px) rotate(180deg); }
+    100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+.cloud-float-lr {
+    animation: cloudFloatLR 60s infinite linear;
+}
+
+.cloud-float-rl {
+    animation: cloudFloatRL 70s infinite linear;
+}
+
+@keyframes cloudFloatLR {
+    0% { transform: translateX(-150px); }
+    100% { transform: translateX(calc(100vw + 150px)); }
+}
+
+@keyframes cloudFloatRL {
+    0% { transform: translateX(calc(100vw + 150px)); }
+    100% { transform: translateX(-150px); }
+}
+
+nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.95);
+    border: 4px solid var(--text);
+    border-radius: 20px;
+    padding: 0.5rem 2rem;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.1);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--secondary); text-shadow: 2px 2px 0 #000; }
+
+.nav-toggle { display: none; font-size: 2rem; cursor: pointer; }
+
+@media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: white; border: 4px solid black; padding: 1rem; text-align: center; }
+    .nav-links.active { display: flex; }
+    .nav-toggle { display: block; }
+}
+
+section {
+    min-height: 100vh; padding: 120px 20px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    font-size: 4rem; color: var(--secondary);
+    text-shadow: 4px 4px 0 var(--text); margin-bottom: 2rem;
+    background: white; padding: 0 1rem; border: 4px solid var(--text);
+    display: inline-block; transform: rotate(-2deg);
+    position: relative;
+}
+
+.card-grid {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; max-width: 1200px;
+}
+.project-card {
+    background: white;
+    border: 4px solid var(--text);
+    width: 300px;
+    padding: 20px;
+    box-shadow: 6px 6px 0 var(--text);
+    transition: all 0.2s;
+    text-align: left;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+.project-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 10px 10px 0 var(--primary);
+}
+.project-card.placeholder {
+    border-style: dashed;
+    background: rgba(255,255,255,0.5);
+    align-items: center;
+    justify-content: center;
+    color: #888;
+}
+
+.tag-container { margin-top: 15px; }
+.tag { 
+    background: var(--bg-color);
+    padding: 2px 8px; font-weight: bold; border: 2px solid var(--text); font-size: 0.9rem;
+    display: inline-block; margin-right: 5px; margin-bottom: 5px;
+}
+
+.horizontal-scroll {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.hobby-card {
+    background: white;
+    border: 4px solid var(--text);
+    padding: 15px 15px 25px 15px;
+    width: 280px;
+    text-align: center;
+    box-shadow: 6px 6px 0 var(--secondary);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.hobby-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 12px 12px 0 var(--primary);
+    border-color: var(--primary);
+    z-index: 10;
+}
+
+.hobby-frame {
+    width: 100%;
+    height: 220px;
+    background: #eee;
+    border: 2px solid var(--text);
+    margin-bottom: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+.hobby-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hobby-info h3 {
+    margin-bottom: 5px;
+    color: var(--text);
+    font-size: 1.8rem;
+}
+
+.hobby-desc {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.4;
+}
+
+.contact-info {
+    margin-bottom: 2rem;
+    background: white;
+    border: 4px solid var(--text);
+    padding: 1rem;
+    box-shadow: 4px 4px 0 var(--accent);
+}
+.contact-info p { margin: 5px 0; font-size: 1.2rem; }
+
+.contact-box {
+    background: white;
+    padding: 2rem;
+    border: 4px solid var(--text);
+    box-shadow: 8px 8px 0 var(--text);
+    max-width: 500px;
+    width: 100%;
+}
+
+.contact-box p {
+    margin-bottom: 1.5rem;
+    margin-top: 0;
+}
+input, textarea { width: 100%; margin-bottom: 1rem; padding: 10px; border: 2px solid var(--text); font-family: inherit; font-size: 1.2rem; background: #f9f9f9; }
+button { background: var(--accent); color: white; border: 2px solid var(--text); padding: 10px 20px; font-family: inherit; font-size: 1.5rem; box-shadow: 4px 4px 0 var(--text); cursor: pointer; }
+button:hover { margin-top: -2px; margin-left: -2px; box-shadow: 6px 6px 0 var(--text); }
+
+.icon-sticker {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    transform: rotate(-12deg);
+    z-index: 10;
+    filter: drop-shadow(3px 3px 3px rgba(0,0,0,0.3));
+    image-rendering: pixelated;
+}
+
+.icon-sticker.small {
+    width: 70px;
+    height: 70px;
+}
+
+.icon-sticker.medium {
+    width: 90px;
+    height: 90px;
+}
+
+.icon-sticker.large {
+    width: 110px;
+    height: 110px;
+}
+
+.icon-sticker.xlarge {
+    width: 130px;
+    height: 130px;
+}
+
+.icon-sticker.xxlarge {
+    width: 150px;
+    height: 150px;
+}
+
+.sticker-top-right { top: -50px; right: -50px; }
+.sticker-top-left { top: -50px; left: -50px; }
+.sticker-bottom-right { bottom: -50px; right: -50px; }
+.sticker-bottom-left { bottom: -50px; left: -50px; }
+
+.cloud-sticker {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    opacity: 0.5;
+    image-rendering: pixelated;
+}
+
+.about-me-box {
+    background: white;
+    padding: 2rem;
+    border: 4px solid var(--text);
+    max-width: 600px;
+    box-shadow: 8px 8px 0 var(--primary);
+    position: relative;
+}
+
+.coffee-section {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px dashed var(--text);
+    position: relative;
+}
+    </style>
+</head>
+<body>
+
+    <div class="background-floaters">
+        <div class="floater" style="top: 10%; left: 10%; animation-duration: 25s;"><div class="pixel-sparkle s-pink"></div></div>
+        <div class="floater" style="top: 20%; left: 85%; animation-duration: 22s;"><div class="pixel-sparkle s-blue"></div></div>
+        <div class="floater" style="top: 70%; left: 15%; animation-duration: 28s;"><div class="pixel-sparkle s-green"></div></div>
+        <div class="floater" style="top: 60%; left: 70%; animation-duration: 30s;"><div class="pixel-sparkle s-purple"></div></div>
+        <div class="floater" style="top: 40%; left: 40%; animation-duration: 35s;"><div class="pixel-sparkle s-yellow"></div></div>
+        <div class="floater" style="top: 15%; left: 50%; animation-duration: 18s;"><div class="pixel-sparkle s-pink"></div></div>
+        <div class="floater" style="top: 85%; left: 5%; animation-duration: 24s;"><div class="pixel-sparkle s-blue"></div></div>
+        <div class="floater" style="top: 90%; left: 90%; animation-duration: 20s;"><div class="pixel-sparkle s-green"></div></div>
+        <div class="floater" style="top: 5%; left: 30%; animation-duration: 26s;"><div class="pixel-sparkle s-purple"></div></div>
+        <div class="floater" style="top: 50%; left: 90%; animation-duration: 32s;"><div class="pixel-sparkle s-yellow"></div></div>
+        
+        <!-- Cloud Image 9 - floating clouds throughout entire site -->
+        <img src="images/cloud.png" alt="" class="cloud-sticker cloud-float-lr" style="top: 5%; left: 20%; animation-duration: 70s;">
+        <img src="images/cloud.png" alt="" class="cloud-sticker cloud-float-rl" style="top: 20%; left: 70%; animation-duration: 70s;">
+        <img src="images/cloud.png" alt="" class="cloud-sticker cloud-float-lr" style="top: 35%; left: 10%; animation-duration: 68s;">
+        <img src="images/cloud.png" alt="" class="cloud-sticker cloud-float-rl" style="top: 55%; left: 85%; animation-duration: 60s;">
+        <img src="images/cloud.png" alt="" class="cloud-sticker cloud-float-lr" style="top: 82%; left: 40%; animation-duration: 80s;">
+        <img src="images/cloud.png" alt="" class="cloud-sticker cloud-float-rl" style="top: 90%; left: 60%; animation-duration: 60s;">
+    </div>
+
+    <nav>
+        <div class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">☰</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#hobbies">What I'm Up To</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <h1>Hello World!</h1>
+        <div class="about-me-box">
+            <!-- Image 6 - Headphones -->
+            <img src="images/headphones.png" alt="" class="icon-sticker large sticker-top-right">
+            
+            <p>I'm an 18-year-old student passionate about <strong>Java Data Structures</strong> and building tools that help people.</p>
+            <p>I love turning complex code into cute, accessible visuals!</p>
+            
+            <div class="coffee-section">
+                <!-- Image 5 - Coffee - BIGGER and further from text -->
+                <img src="images/coffee.png" alt="" class="icon-sticker large" style="position: absolute; bottom: -60px; left: -80px; transform: rotate(-12deg); z-index: 10; filter: drop-shadow(3px 3px 3px rgba(0,0,0,0.3)); image-rendering: pixelated;">
+                <p><strong>Coffee Explorer:</strong> Always on the hunt for the best cafes!</p>
+                <p style="font-size: 1.1rem; color: #555;">Current favorites: Starbucks Reserve, Blue Bottle Coffee, Analog Coffee</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h1>My Projects
+            <!-- Image 3 - Terminal BIGGER and tilted other way -->
+            <img src="images/terminal.png" alt="" class="icon-sticker large" style="top: -60px; right: -50px; transform: rotate(12deg);">
+        </h1>
+        <div class="card-grid">
+            
+            <a href="https://github.com/yourlink" target="_blank" class="project-card">
+                <h3>Trie Visualization</h3>
+                <p>Interactive tool to visualize Java data structures. Accessible & Fun!</p>
+                <div class="tag-container">
+                    <span class="tag">Java</span> 
+                    <span class="tag">Data Structures</span>
+                    <span class="tag">Education</span>
+                </div>
+            </a>
+
+            <a href="#" class="project-card">
+                <h3>UW Student Research</h3>
+                <p>Analyzing tech career barriers for international students using R.</p>
+                <div class="tag-container">
+                    <span class="tag">R Studio</span> 
+                    <span class="tag">Data Analysis</span>
+                </div>
+            </a>
+
+            <a href="#" class="project-card">
+                <h3>Dorm Key Redesign</h3>
+                <p>UX case study on making dorm life easier through better design.</p>
+                <div class="tag-container">
+                    <span class="tag">UX Design</span>
+                    <span class="tag">Prototyping</span>
+                </div>
+            </a>
+
+            <a href="#" class="project-card placeholder">
+                <h3>+ Coming Soon</h3>
+                <p>New Project in the works...</p>
+            </a>
+
+        </div>
+    </section>
+
+    <section id="hobbies">
+        <h1>What I'm Up To</h1>
+        <p style="margin-bottom: 30px;">A snapshot of my life offline.</p>
+        
+        <div class="horizontal-scroll">
+            
+            <div class="hobby-card">
+                <!-- Image 8 - Camera - TOP LEFT -->
+                <img src="images/camera.png" alt="" class="icon-sticker xlarge sticker-top-left">
+                <div class="hobby-frame">
+                    <img src="https://via.placeholder.com/300x250/fab1a0/ffffff?text=Your+Photo+Here" alt="Photography" class="hobby-photo">
+                </div>
+                <div class="hobby-info">
+                    <h3>Photography</h3>
+                    <p class="hobby-desc">I love capturing candid moments and sunsets around campus.</p>
+                </div>
+            </div>
+
+            <div class="hobby-card">
+                <!-- Image 4 - Book - top right -->
+                <img src="images/book.png" alt="" class="icon-sticker large sticker-top-right">
+                <div class="hobby-frame">
+                    <img src="https://via.placeholder.com/300x250/74b9ff/ffffff?text=Your+Photo+Here" alt="Audiobooks" class="hobby-photo">
+                </div>
+                <div class="hobby-info">
+                    <h3>Audiobooks</h3>
+                    <p class="hobby-desc">Currently listening to Sci-Fi thrillers while I commute.</p>
+                </div>
+            </div>
+
+            <div class="hobby-card">
+                <!-- Image 7 - Tree - TOP RIGHT -->
+                <img src="images/tree.png" alt="" class="icon-sticker xlarge sticker-top-right">
+                <div class="hobby-frame">
+                    <img src="https://via.placeholder.com/300x250/55efc4/ffffff?text=Your+Photo+Here" alt="Hiking" class="hobby-photo">
+                </div>
+                <div class="hobby-info">
+                    <h3>Hiking</h3>
+                    <p class="hobby-desc">Exploring PNW trails. My favorite so far is Rattlesnake Ledge!</p>
+                </div>
+            </div>
+
+            <div class="hobby-card">
+                <!-- Image 2 - Pen - BOTTOM LEFT -->
+                <img src="images/pen.png" alt="" class="icon-sticker large sticker-bottom-left">
+                <div class="hobby-frame">
+                    <img src="https://via.placeholder.com/300x250/ffeaa7/2d3436?text=Your+Photo+Here" alt="Journaling" class="hobby-photo">
+                </div>
+                <div class="hobby-info">
+                    <h3>Journaling</h3>
+                    <p class="hobby-desc">Documenting my day-to-day life and sketching new ideas.</p>
+                </div>
+            </div>
+
+            <div class="hobby-card">
+                <!-- Image 1 - Squash - MIDDLE LEFT - LARGER -->
+                <img src="images/squash.png" alt="" class="icon-sticker xxlarge" style="top: 50%; left: -70px; transform: translateY(-50%) rotate(-12deg);">
+                <div class="hobby-frame">
+                    <img src="https://via.placeholder.com/300x250/fab1a0/ffffff?text=Your+Photo+Here" alt="Squash" class="hobby-photo">
+                </div>
+                <div class="hobby-info">
+                    <h3>Squash</h3>
+                    <p class="hobby-desc">Playing squash at the gym keeps me active and competitive!</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <h1>Get In Touch</h1>
+        
+        <div class="contact-info">
+            <p><strong>LinkedIn:</strong> linkedin.com/in/yourname</p>
+            <p><strong>Email:</strong> your.email@example.com</p>
+            <p><strong>Phone:</strong> (123) 456-7890</p>
+        </div>
+
+        <div class="contact-box">
+            <p>Or send a message directly:</p>
+            <form>
+                <input type="text" placeholder="Name">
+                <input type="email" placeholder="Email">
+                <textarea rows="4" placeholder="Message"></textarea>
+                <button type="button">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+</body>
+</html>
